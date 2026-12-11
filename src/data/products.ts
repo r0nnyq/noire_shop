@@ -1,20 +1,32 @@
 import type { CollectionMeta, Product, ProductCategory } from '../types/store';
+import heroParka from '../assets/images/hero_techwear_campaign_1796966681358.jpg';
+import shadowJacket from '../assets/images/product_shadow_jacket_1796966683183.jpg';
+import oversizedHoodie from '../assets/images/product_oversized_hoodie_1796966684115.jpg';
+import utilityTee from '../assets/images/product_utility_tee_1796966686613.jpg';
+import tacticalCargo from '../assets/images/product_tactical_cargo_1796966689189.jpg';
+import bucketPack from '../assets/images/product_bucket_hat_pack_1796966688228.jpg';
+import pufferJacket from '../assets/images/product_puffer_jacket_1796969491847.jpg';
+import longCoat from '../assets/images/product_leather_trench_1796969492661.jpg';
+import zipHoodie from '../assets/images/product_zip_hoodie_1796969492774.jpg';
+import waffleKnit from '../assets/images/product_knit_longsleeve_1796969494348.jpg';
+import wideTrousers from '../assets/images/product_wide_trousers_1796969495418.jpg';
+import utilityVest from '../assets/images/product_utility_vest_1796969495713.jpg';
 
-export const HERO_IMAGE = '/src/assets/images/hero_techwear_campaign_1796966681358.jpg';
+export const HERO_IMAGE = heroParka;
 
 const IMG = {
-  heroParka: '/src/assets/images/hero_techwear_campaign_1796966681358.jpg',
-  shadowJacket: '/src/assets/images/product_shadow_jacket_1796966683183.jpg',
-  oversizedHoodie: '/src/assets/images/product_oversized_hoodie_1796966684115.jpg',
-  utilityTee: '/src/assets/images/product_utility_tee_1796966686613.jpg',
-  tacticalCargo: '/src/assets/images/product_tactical_cargo_1796966689189.jpg',
-  bucketPack: '/src/assets/images/product_bucket_hat_pack_1796966688228.jpg',
-  pufferJacket: '/src/assets/images/product_puffer_jacket_1796969491847.jpg',
-  longCoat: '/src/assets/images/product_leather_trench_1796969492661.jpg',
-  zipHoodie: '/src/assets/images/product_zip_hoodie_1796969492774.jpg',
-  waffleKnit: '/src/assets/images/product_knit_longsleeve_1796969494348.jpg',
-  wideTrousers: '/src/assets/images/product_wide_trousers_1796969495418.jpg',
-  utilityVest: '/src/assets/images/product_utility_vest_1796969495713.jpg',
+  heroParka,
+  shadowJacket,
+  oversizedHoodie,
+  utilityTee,
+  tacticalCargo,
+  bucketPack,
+  pufferJacket,
+  longCoat,
+  zipHoodie,
+  waffleKnit,
+  wideTrousers,
+  utilityVest,
 } as const;
 
 export const FREE_SHIPPING_THRESHOLD = 20000;
