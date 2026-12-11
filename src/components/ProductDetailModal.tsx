@@ -30,7 +30,6 @@ export function ProductDetailModal({
   onAddToCart,
   onToggleWishlist,
 }: ProductDetailModalProps) {
-  const [selectedColorId, setSelectedColorId] = useState(initialColorId);
   const [selectedSize, setSelectedSize] = useState<string>('');
   const [angle, setAngle] = useState<GalleryAngle>('card');
   const [sizeError, setSizeError] = useState(false);
@@ -40,9 +39,6 @@ export function ProductDetailModal({
 
   useEffect(() => {
     if (!product) return;
-    setSelectedColorId(
-      product.colors.some((c) => c.id === initialColorId) ? initialColorId : product.colors[0].id
-    );
     const defaultSize = product.sizes.length === 1 ? product.sizes[0].label : '';
     setSelectedSize(defaultSize);
     setAngle('card');
@@ -63,8 +59,7 @@ export function ProductDetailModal({
 
   if (!product) return null;
 
-  const activeColor =
-    product.colors.find((c) => c.id === selectedColorId) ?? product.colors[0];
+  const activeColor = product.colors[0];
 
   const getAngleClass = (target: GalleryAngle) => {
     if (target === 'full') return product.fullImageClass;
@@ -185,36 +180,6 @@ export function ProductDetailModal({
                 {formatPrice(product.price)}
               </span>
               <span className="text-[12px] text-[#B4B4BC]">В наличии · отправка за 24 ч</span>
-            </div>
-
-            {/* Color selector */}
-            <div className="mt-6">
-              <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.16em]">
-                <span className="text-[#96969F]">Цвет</span>
-                <span className="font-medium text-white">{activeColor.name}</span>
-              </div>
-              <div className="mt-3 flex items-center gap-3" role="radiogroup" aria-label="Выбор цвета">
-                {product.colors.map((variant) => {
-                  const selected = variant.id === activeColor.id;
-                  return (
-                    <button
-                      key={variant.id}
-                      type="button"
-                      role="radio"
-                      aria-checked={selected}
-                      aria-label={variant.name}
-                      onClick={() => setSelectedColorId(variant.id)}
-                      className={`h-7 w-7 rounded-full border transition-transform cursor-pointer ${
-                        variant.swatchClass
-                      } ${
-                        selected
-                          ? 'border-white ring-1 ring-white ring-offset-2 ring-offset-[#0B0B0E]'
-                          : 'border-[#4D4D56] hover:scale-105 hover:border-white'
-                      }`}
-                    />
-                  );
-                })}
-              </div>
             </div>
 
             {/* Size selector */}

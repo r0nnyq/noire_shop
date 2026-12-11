@@ -143,6 +143,28 @@ export function HomeView({
             </button>
           </div>
 
+          <nav
+            aria-label="Разделы каталога"
+            className="mt-6 grid grid-cols-2 divide-x divide-y divide-[#1F1F25] border border-[#222227] bg-[#0C0C0F] sm:grid-cols-4 lg:grid-cols-7 lg:divide-y-0"
+          >
+            {categories.map((cat) => {
+              const count = PRODUCTS.filter((p) => p.category === cat.id).length;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => onSelectCategory(cat.id)}
+                  className="group flex flex-col items-start justify-between gap-1.5 px-4 py-4 text-left transition-colors hover:bg-[#141419] cursor-pointer"
+                >
+                  <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#E4E4E8] group-hover:text-white">
+                    {cat.label}
+                  </span>
+                  <span className="text-[11px] text-[#8A8A94] tabular-nums">{count}</span>
+                </button>
+              );
+            })}
+          </nav>
+
           <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {featuredProducts.map((product) => (
               <ProductCard
@@ -165,30 +187,6 @@ export function HomeView({
               <span>Смотреть весь каталог ({PRODUCTS.length})</span>
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
             </button>
-          </div>
-        </div>
-      </section>
-
-      {/* Direct Category Index */}
-      <section aria-label="Разделы каталога" className="border-t border-[#222227] bg-[#0C0C0F]">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-2 divide-x divide-y divide-[#1F1F25] sm:grid-cols-4 lg:grid-cols-7 lg:divide-y-0">
-            {categories.map((cat) => {
-              const count = PRODUCTS.filter((p) => p.category === cat.id).length;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => onSelectCategory(cat.id)}
-                  className="group flex flex-col items-start justify-between gap-2 px-4 py-5 text-left transition-colors hover:bg-[#141419] cursor-pointer"
-                >
-                  <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#E4E4E8] group-hover:text-white">
-                    {cat.label}
-                  </span>
-                  <span className="text-[11px] text-[#8A8A94] tabular-nums">{count}</span>
-                </button>
-              );
-            })}
           </div>
         </div>
       </section>

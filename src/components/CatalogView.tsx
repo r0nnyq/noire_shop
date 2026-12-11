@@ -61,9 +61,8 @@ export function CatalogView({
     const items = PRODUCTS.filter((product) => {
       if (activeCategory !== 'all' && product.category !== activeCategory) return false;
       if (initialCollection !== 'all' && product.collection !== initialCollection) return false;
-      if (colorFilter !== 'all') {
-        const hasColor = product.colors.some((c) => c.id === colorFilter);
-        if (!hasColor) return false;
+      if (colorFilter !== 'all' && product.colors[0].id !== colorFilter) {
+        return false;
       }
       if (sizeFilter !== 'all') {
         const hasSize = product.sizes.some((s) => s.label === sizeFilter && s.inStock);

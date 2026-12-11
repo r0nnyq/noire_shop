@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Heart } from 'lucide-react';
 import { formatPrice } from '../data/products';
 import type { Product } from '../types/store';
@@ -19,9 +18,7 @@ export function ProductCard({
   onQuickAdd,
   onToggleWishlist,
 }: ProductCardProps) {
-  const [selectedColorId, setSelectedColorId] = useState(product.colors[0].id);
-  const activeColor =
-    product.colors.find((variant) => variant.id === selectedColorId) ?? product.colors[0];
+  const activeColor = product.colors[0];
 
   return (
     <article className="group flex flex-col border border-[#26262B] bg-[#0D0D10] transition-[transform,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-[#4A4A53]">
@@ -110,33 +107,6 @@ export function ProductCard({
           <p className="mt-1 text-[13px] font-normal text-[#B8B8C0] tabular-nums">
             {formatPrice(product.price)}
           </p>
-        </div>
-
-        <div className="mt-3.5 flex items-center gap-2.5">
-          <div className="flex items-center gap-2" role="radiogroup" aria-label={`Цвет ${product.name}`}>
-            {product.colors.map((variant) => {
-              const selected = variant.id === activeColor.id;
-              return (
-                <button
-                  key={variant.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={selected}
-                  aria-label={variant.name}
-                  title={variant.name}
-                  onClick={() => setSelectedColorId(variant.id)}
-                  className={`h-3.5 w-3.5 rounded-full border transition-transform duration-150 cursor-pointer ${
-                    variant.swatchClass
-                  } ${
-                    selected
-                      ? 'border-white ring-1 ring-white/75 ring-offset-2 ring-offset-[#0C0C0E]'
-                      : 'border-[#55555E] hover:scale-110 hover:border-white/70'
-                  }`}
-                />
-              );
-            })}
-          </div>
-          <span className="ml-auto truncate text-[11px] text-[#8E8E97]">{activeColor.name}</span>
         </div>
       </div>
     </article>
